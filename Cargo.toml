@@ -1,0 +1,40 @@
+[package]
+name = "market-pulse"
+version = "0.2.0"
+edition = "2024"
+description = "Пульс Рынка & Пульс Знаний — анализатор спроса фриланса/рынка труда и дочерний навигатор обучения"
+
+[lib]
+name = "market_pulse_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "market-pulse"
+path = "src/main.rs"
+
+[[bin]]
+name = "market-learn"
+path = "src/bin/market_learn.rs"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+egui = "0.31"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "gzip", "deflate", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+quick-xml = "0.39"
+regex = "1"
+jiff = "0.2"
+url = "2"
+webbrowser = "1"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+env_logger = "0.11"
+log = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
